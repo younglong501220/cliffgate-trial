@@ -1,0 +1,6 @@
+{
+  "name": "Karateka 1984",
+  "description": "經典 1984 年空手道 (Karateka) 復刻版，包含轉描機動畫風格、姿態切換、鞠躬敬禮、0.05秒打擊凍結與硬派一擊必殺規則。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
