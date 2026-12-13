@@ -1404,7 +1404,7 @@ export const CliffgateGame: React.FC = () => {
         ref={containerRef}
         id="game-container"
         onClick={unlockAudio}
-        className="relative w-full max-w-[760px] aspect-[720/380] bg-black rounded-lg overflow-hidden border-4 border-[#3e2723] shadow-[0_0_35px_rgba(0,0,0,0.9),0_0_15px_rgba(245,158,11,0.2)] select-none cursor-crosshair"
+        data-lf="frame" className="relative w-full max-w-[760px] aspect-[720/380] bg-black rounded-lg overflow-hidden border-4 border-[#3e2723] shadow-[0_0_35px_rgba(0,0,0,0.9),0_0_15px_rgba(245,158,11,0.2)] select-none cursor-crosshair"
       >
         <canvas
           ref={canvasRef}
@@ -1481,7 +1481,7 @@ export const CliffgateGame: React.FC = () => {
       </div>
 
       {/* Virtual Touch Arcade Controls (for touch devices or clicking) */}
-      <div className="w-full max-w-[760px] grid grid-cols-2 gap-3 mt-3">
+      <div data-lf="controls" className="w-full max-w-[760px] grid grid-cols-2 gap-3 mt-3">
         {/* Movement & Posture D-Pad */}
         <div className="bg-stone-900/80 border border-stone-800 p-2.5 rounded-lg flex flex-col items-center">
           <span className="text-[11px] text-stone-400 font-retro mb-2 tracking-wider">
