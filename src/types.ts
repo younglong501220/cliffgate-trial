@@ -5,7 +5,7 @@ export enum GameState {
   PLAYING = 1,
   DEAD = 2,
   VICTORY = 3,
-  KICKED_BY_PRINCESS = 4
+  KICKED_BY_LADY = 4
 }
 
 export type DeathReason =
@@ -13,7 +13,7 @@ export type DeathReason =
   | 'unprepared_walk'
   | 'bowing_attacked'
   | 'hp_depleted'
-  | 'princess_kicked';
+  | 'lady_kicked';
 
 export interface EnemyConfig {
   maxHp: number;

@@ -24,7 +24,7 @@ interface Fighter {
   bowed: boolean;
 }
 
-export const KaratekaGame: React.FC = () => {
+export const CliffgateGame: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -132,8 +132,8 @@ export const KaratekaGame: React.FC = () => {
     } else if (stage === 3) {
       e.maxHp = 9;
       e.hp = 9;
-      e.color = '#dc2626'; // Deep crimson warlord Akuma
-      e.name = 'WARLORD AKUMA (惡魔頭目)';
+      e.color = '#dc2626'; // Deep crimson warlord Cinder
+      e.name = 'WARLORD CINDER (赤焰頭領)';
     }
     setEnemyHp(e.hp);
     setEnemyMaxHp(e.maxHp);
@@ -202,8 +202,8 @@ export const KaratekaGame: React.FC = () => {
       next === 2
         ? '進入 GATE 2 - 精銳侍衛 (ELITE GUARD)'
         : next === 3
-        ? '進入 GATE 3 - 魔王惡魔 (WARLORD AKUMA)'
-        : '進入 CHAMBER - 麻里子公主的牢房';
+        ? '進入 GATE 3 - 赤焰頭領 (WARLORD CINDER)'
+        : '進入 CHAMBER - 月華公主的閣樓';
 
     setTransitionText(nextTitle);
     transitionTimerRef.current = 80;
@@ -211,7 +211,7 @@ export const KaratekaGame: React.FC = () => {
     if (next <= 3) {
       resetEnemyForStage(next);
     } else {
-      // Stage 4: Princess Mariko chamber
+      // Stage 4: Lady Moonpetal chamber
       const e = enemyRef.current;
       e.alive = false;
       setEnemyDefeated(false);
@@ -294,7 +294,7 @@ export const KaratekaGame: React.FC = () => {
       let isLethal = false;
       let damage = attacker.attackType === 'kick' ? 2 : 1;
 
-      // ★ HARDCORE 1984 KARATEKA MECHANICS:
+      // ★ HARDCORE MECHANICS:
       // 1. If player is in bowing animation: ONE-HIT FATAL KILL!
       // 2. If player is in walking (unprepared) posture: ONE-HIT FATAL KILL!
       if (defender.isPlayer) {
@@ -390,7 +390,7 @@ export const KaratekaGame: React.FC = () => {
         if (
           gameStateRef.current === GameState.DEAD ||
           gameStateRef.current === GameState.VICTORY ||
-          gameStateRef.current === GameState.KICKED_BY_PRINCESS
+          gameStateRef.current === GameState.KICKED_BY_LADY
         ) {
           restartGame();
           return;
@@ -535,23 +535,23 @@ export const KaratekaGame: React.FC = () => {
           }
         }
 
-        // Room 4: Princess Mariko Encounter Logic
+        // Room 4: Lady Moonpetal Encounter Logic
         if (currentStageRef.current === 4) {
-          const marikoX = 600;
-          const distToMariko = Math.abs(marikoX - p.x);
+          const ladyX = 600;
+          const distToLady = Math.abs(ladyX - p.x);
 
-          if (distToMariko < 70) {
+          if (distToLady < 70) {
             if (p.state === 'stance') {
               // Approached in combat stance: Princess instant-kills!
               p.alive = false;
               p.state = 'dead';
-              deathReasonRef.current = 'princess_kicked';
-              setDeathReason('princess_kicked');
-              gameStateRef.current = GameState.KICKED_BY_PRINCESS;
-              setGameState(GameState.KICKED_BY_PRINCESS);
+              deathReasonRef.current = 'lady_kicked';
+              setDeathReason('lady_kicked');
+              gameStateRef.current = GameState.KICKED_BY_LADY;
+              setGameState(GameState.KICKED_BY_LADY);
               hitstopTimerRef.current = 0.05;
               screenShakeRef.current = 15;
-              sound.playSound('princess_kick');
+              sound.playSound('lady_kick');
               setTimeout(() => sound.playSound('death'), 100);
             } else {
               // Polite walk or bow: TRUE VICTORY!
@@ -596,10 +596,10 @@ export const KaratekaGame: React.FC = () => {
           e.hitTimer--;
           if (e.hitTimer <= 0) e.state = 'stance';
         } else {
-          const isAkuma = currentStageRef.current === 3;
+          const isCinder = currentStageRef.current === 3;
           const isElite = currentStageRef.current === 2;
-          const attackProb = isAkuma ? 0.045 : isElite ? 0.035 : 0.025;
-          const approachSpeed = isAkuma ? 1.5 : isElite ? 1.3 : 1.1;
+          const attackProb = isCinder ? 0.045 : isElite ? 0.035 : 0.025;
+          const approachSpeed = isCinder ? 1.5 : isElite ? 1.3 : 1.1;
 
           if (dist > 76) {
             e.x -= approachSpeed;
@@ -607,7 +607,7 @@ export const KaratekaGame: React.FC = () => {
             e.walkFrame += 0.15;
           } else {
             if (Math.random() < attackProb) {
-              const doKick = Math.random() < (isAkuma ? 0.6 : 0.4);
+              const doKick = Math.random() < (isCinder ? 0.6 : 0.4);
               e.state = doKick ? 'kick' : 'punch';
               e.attackType = doKick ? 'kick' : 'punch';
               e.attackTimer = doKick ? 22 : 18;
@@ -646,14 +646,14 @@ export const KaratekaGame: React.FC = () => {
         if (currentStageRef.current <= 3 && enemyRef.current.alive) {
           drawFighter(context, enemyRef.current);
         } else if (currentStageRef.current === 4) {
-          drawPrincessMariko(context, 600, 290, gameStateRef.current === GameState.KICKED_BY_PRINCESS);
+          drawLadyMoonpetal(context, 600, 290, gameStateRef.current === GameState.KICKED_BY_LADY);
         }
       }
 
       context.restore();
 
-      // 3. Apple II Karateka Triangle HUD
-      drawKaratekaHUD(context);
+      // 3. Triangle HUD
+      drawCliffgateHUD(context);
 
       // 4. Overlays & Stage Prompts
       drawOverlay(context);
@@ -757,8 +757,8 @@ export const KaratekaGame: React.FC = () => {
         : currentStageRef.current === 2
         ? 'GATE 2 (精銳)'
         : currentStageRef.current === 3
-        ? 'GATE 3 (惡魔)'
-        : 'CHAMBER (公主)';
+        ? 'GATE 3 (頭領)'
+        : 'CHAMBER (月華)';
     ctx.fillText(gateLabel, 360, 18);
     ctx.textAlign = 'left';
   };
@@ -815,7 +815,7 @@ export const KaratekaGame: React.FC = () => {
     ctx.fillText('主角自千仞絕壁攀援而上...', 360, 112);
     ctx.font = '12px Courier New';
     ctx.fillStyle = '#e2e8f0';
-    ctx.fillText('深入惡魔城寨，即將迎面第一位守衛門徒！', 360, 134);
+    ctx.fillText('深入赤焰山寨，即將迎面第一位守衛門徒！', 360, 134);
     ctx.fillStyle = '#94a3b8';
     ctx.fillText('[按空白鍵跳過開場]', 360, 172);
     ctx.textAlign = 'left';
@@ -1023,7 +1023,7 @@ export const KaratekaGame: React.FC = () => {
     ctx.restore();
   };
 
-  const drawPrincessMariko = (
+  const drawLadyMoonpetal = (
     ctx: CanvasRenderingContext2D,
     x: number,
     y: number,
@@ -1033,7 +1033,7 @@ export const KaratekaGame: React.FC = () => {
     ctx.translate(x, y);
 
     if (isKicking) {
-      // Mariko delivering her fatal roundhouse kick
+      // Lady Moonpetal delivering her fatal roundhouse kick
       ctx.strokeStyle = '#09090b';
       ctx.lineWidth = 9;
       ctx.beginPath();
@@ -1131,7 +1131,7 @@ export const KaratekaGame: React.FC = () => {
     ctx.restore();
   };
 
-  const drawKaratekaHUD = (ctx: CanvasRenderingContext2D) => {
+  const drawCliffgateHUD = (ctx: CanvasRenderingContext2D) => {
     const startY = 354;
 
     // Player Status (Left)
@@ -1139,7 +1139,7 @@ export const KaratekaGame: React.FC = () => {
     ctx.font = 'bold 11px Courier New';
     ctx.fillText('PLAYER (主角)', 30, startY - 14);
 
-    // Apple II Style Triangle Health Points (Red triangles)
+    // Retro Style Triangle Health Points (Red triangles)
     for (let i = 0; i < playerRef.current.maxHp; i++) {
       ctx.fillStyle = i < playerRef.current.hp ? '#ef4444' : '#475569';
       drawTriangle(ctx, 35 + i * 16, startY, true);
@@ -1174,7 +1174,7 @@ export const KaratekaGame: React.FC = () => {
       ctx.fillStyle = '#ec4899';
       ctx.font = 'bold 11px Courier New';
       ctx.textAlign = 'right';
-      ctx.fillText('PRINCESS MARIKO (麻里子公主)', 690, startY - 14);
+      ctx.fillText('LADY MOONPETAL (月華公主)', 690, startY - 14);
       ctx.fillStyle = '#f472b6';
       ctx.fillText('牢房深處等待獲救', 690, startY + 16);
       ctx.textAlign = 'left';
@@ -1266,19 +1266,19 @@ export const KaratekaGame: React.FC = () => {
       ctx.font = 'bold 15px Courier New';
       ctx.fillText('點擊下方按鈕 或 按 [ 空白鍵 (Space) ] 重新挑戰', 360, 245);
       ctx.textAlign = 'left';
-    } else if (gameStateRef.current === GameState.KICKED_BY_PRINCESS) {
+    } else if (gameStateRef.current === GameState.KICKED_BY_LADY) {
       ctx.fillStyle = 'rgba(20, 10, 15, 0.9)';
       ctx.fillRect(0, 0, 720, 380);
 
       ctx.fillStyle = '#ec4899';
       ctx.font = 'bold 24px Courier New';
       ctx.textAlign = 'center';
-      ctx.fillText('【 傳奇彩蛋：麻里子公主的一擊必殺！】', 360, 130);
+      ctx.fillText('【 傳奇彩蛋：月華公主的一擊必殺！】', 360, 130);
 
       ctx.font = '14px Courier New';
       ctx.fillStyle = '#fed7aa';
       ctx.fillText('你竟擺著「戰鬥姿態」氣勢洶洶衝向公主！', 360, 168);
-      ctx.fillText('公主誤以為惡黨來襲，施展無影迴旋踢將你一腳踹飛秒殺！', 360, 194);
+      ctx.fillText('公主誤以為刺客來襲，施展無影迴旋踢將你一腳踹飛秒殺！', 360, 194);
 
       ctx.font = '13px Courier New';
       ctx.fillStyle = '#94a3b8';
@@ -1295,7 +1295,7 @@ export const KaratekaGame: React.FC = () => {
       ctx.fillStyle = '#f59e0b';
       ctx.font = 'bold 26px Courier New';
       ctx.textAlign = 'center';
-      ctx.fillText('【 恭喜成功拯救麻里子公主！ 】', 360, 140);
+      ctx.fillText('【 恭喜成功拯救月華公主！ 】', 360, 140);
 
       ctx.font = '15px Courier New';
       ctx.fillStyle = '#ec4899';
@@ -1303,7 +1303,7 @@ export const KaratekaGame: React.FC = () => {
 
       ctx.font = '13px Courier New';
       ctx.fillStyle = '#cbd5e1';
-      ctx.fillText('Jordan Mechner 1984 精神完美傳承，凱旋而歸！', 360, 210);
+      ctx.fillText('以禮服人，凱旋而歸！', 360, 210);
 
       ctx.fillStyle = '#38bdf8';
       ctx.font = 'bold 15px Courier New';
@@ -1322,7 +1322,7 @@ export const KaratekaGame: React.FC = () => {
         >
           <div className="flex items-center space-x-2">
             <Volume2 className="w-4 h-4 text-amber-400" />
-            <span>【瀏覽器音效就緒】點擊此處 或 任意操作即可解鎖 1984 復古合成音效</span>
+            <span>【瀏覽器音效就緒】點擊此處 或 任意操作即可解鎖復古合成音效</span>
           </div>
           <span className="bg-amber-600/80 text-white font-bold px-2 py-0.5 rounded text-[11px]">
             啟用聲音
@@ -1338,10 +1338,10 @@ export const KaratekaGame: React.FC = () => {
           </div>
           <div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-widest text-amber-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] font-cinzel">
-              KARATEKA (1984)
+              CLIFFGATE TRIAL
             </h1>
             <p className="text-xs text-stone-400 font-retro">
-              佐敦·麥格納 (Jordan Mechner) 傳世名作 · 單一 HTML5 重製版
+              崖門試煉 · 原創復古格鬥 · 轉描動畫風
             </p>
           </div>
         </div>
@@ -1374,7 +1374,7 @@ export const KaratekaGame: React.FC = () => {
                 ? 'bg-amber-950/40 border-amber-500/50 text-amber-300'
                 : 'bg-stone-900 border-stone-700 text-stone-500'
             }`}
-            title="切換 1984 復古 CRT 掃描線濾鏡"
+            title="切換復古 CRT 掃描線濾鏡"
           >
             <Tv className="w-4 h-4" />
           </button>
@@ -1466,8 +1466,8 @@ export const KaratekaGame: React.FC = () => {
                 : currentStage === 2
                 ? 'GATE 2 (精銳)'
                 : currentStage === 3
-                ? 'GATE 3 (惡魔)'
-                : 'CHAMBER (公主)'}
+                ? 'GATE 3 (頭領)'
+                : 'CHAMBER (月華)'}
             </b>
           </span>
           <span className="text-stone-500">|</span>
@@ -1576,7 +1576,7 @@ export const KaratekaGame: React.FC = () => {
         <div className="flex items-center justify-between border-b border-stone-800 pb-2 mb-2">
           <div className="flex items-center space-x-2 text-amber-400 font-bold font-retro text-sm">
             <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>【JORDAN MECHNER 1984 空手道核心硬派規則】</span>
+            <span>【崖門試煉 核心硬派規則】</span>
           </div>
           <span className="text-[11px] text-stone-500">HITSTOP 0.05s VERIFIED</span>
         </div>

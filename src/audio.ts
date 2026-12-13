@@ -1,5 +1,5 @@
 /**
- * Web Audio API synthesizer for 1984 Karateka retro sound effects
+ * Web Audio API synthesizer for retro dojo sound effects
  */
 
 class SoundEngine {
@@ -69,7 +69,7 @@ class SoundEngine {
       | 'lethal'
       | 'fanfare'
       | 'gate_clear'
-      | 'princess_kick'
+      | 'lady_kick'
       | 'climb_step'
   ) {
     if (!this.enabled) return;
@@ -151,7 +151,7 @@ class SoundEngine {
         osc.start(t);
         osc.stop(t + 0.1);
       } else if (type === 'death') {
-        // Classic Karateka groaning collapse
+        // Groaning collapse
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = 'sawtooth';
@@ -193,7 +193,7 @@ class SoundEngine {
           osc.start(t + i * 0.12);
           osc.stop(t + i * 0.12 + 0.28);
         });
-      } else if (type === 'princess_kick') {
+      } else if (type === 'lady_kick') {
         // High impact karate kick to head
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
@@ -207,7 +207,7 @@ class SoundEngine {
         osc.start(t);
         osc.stop(t + 0.28);
       } else if (type === 'fanfare') {
-        // 1984 Apple II triumphant victory theme
+        // Triumphant victory theme
         const melody = [
           { f: 392, d: 0.16 }, // G4
           { f: 440, d: 0.16 }, // A4
